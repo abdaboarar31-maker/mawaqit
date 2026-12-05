@@ -34,7 +34,14 @@ function renderAll() {
   if (!P.timings && !$("#loc").textContent) setLoc(t("locWait"));
   $("#nav").innerHTML = t("nav").map((n, i) => `<button class="nb${i === tab ? " on" : ""}" data-i="${i}" type="button"><svg viewBox="0 0 24 24">${IC[i]}</svg><span>${n}</span></button>`).join("");
   renderHome(); renderQibla(); renderAdhkar(); renderQuran(); renderSteps(); renderSettings();
+  measure();
 }
+function measure() {
+  const r = document.documentElement.style, n = $("#nav");
+  r.setProperty("--hh", $(".top").offsetHeight + "px");
+  r.setProperty("--nh", n.offsetHeight + (parseFloat(getComputedStyle(n).bottom) || 0) + "px");
+}
+addEventListener("resize", measure);
 const setLoc = (x) => { $("#loc").textContent = x; };
 
 /* ---------- التنقل ---------- */
